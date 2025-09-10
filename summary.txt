@@ -1,0 +1,11 @@
+**Cleaning**: Parsed all timestamps in UTC, dropped rows with invalid rat windows and negative latencies, coerced numeric fields and produced a missingness report. Raw data files were preserved unchanged.
+
+**Feature engineering**: Added an `overlap` indicator, categorical `proximity_bucket` (≤30 s, 31–120 s, >120 s), standardised `season`, discrete `hour_bin` for plotting, and `rat_minutes_tercile` within each night in dataset 2.
+
+**Figures**: Created three PNGs in `reports/figures/`: the distribution of bat latency (`fig1`), the risk rate by proximity buckets (`fig2`), and the reward rate (`fig3`). Each figure comes with a one‑line takeaway.
+
+**Statistical analysis**: Performed a two‑proportion z‑test comparing risk rates in the ≤30 s vs >120 s proximity buckets (p ≈ 0.17). A logistic regression model indicated an odds ratio of about 0.71 for risk‑taking in the ≤30 s bucket relative to 31–120 s, with hours after sunset having a modest negative effect (OR ≈ 0.95 per hour).
+
+**Deliverables**: This project includes a polished PowerPoint presentation (`reports/presentation/A2_Presentation_Bat_Rat.pptx`) summarising the data, methods, results and conclusions, and a comprehensive report (`reports/report/A3_Report_Bat_Rat.docx`) with embedded figures, methods and discussion. All scripts (`src/`) and a `run_all.py` orchestrator allow full reproduction.
+
+**Reproducibility**: To replicate the analysis, install the packages from `requirements.txt` and execute `python run_all.py` from the repository root. Outputs will be generated into the `reports/` directory.
